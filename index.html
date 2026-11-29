@@ -1,0 +1,1558 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 5: Logical Division of Ideas | عرض الشرائح التفاعلي</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        /* Configure Tailwind fonts and navy presentation palette matching the PDF slides */
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        arabic: ['Cairo', 'sans-serif'],
+                        english: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        slideNavy: {
+                            950: '#10223d',
+                            900: '#1b365d',
+                            800: '#24477a',
+                            700: '#2e5996',
+                            100: '#e8eff8',
+                            50: '#f4f7fb',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Base typography and directional styling for Arabic and English blocks */
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #e2e8f0;
+            color: #1e293b;
+        }
+        .en-text {
+            font-family: 'Inter', sans-serif;
+            direction: ltr;
+            text-align: left;
+        }
+        .ar-text {
+            font-family: 'Cairo', sans-serif;
+            direction: rtl;
+            text-align: right;
+        }
+        .presentation-slide {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            box-shadow: 0 12px 32px -8px rgba(27, 54, 93, 0.14);
+        }
+        @keyframes mic-pulse {
+            0% { box-shadow: 0 0 0 0 rgba(27, 54, 93, 0.7); transform: scale(1); }
+            50% { box-shadow: 0 0 0 8px rgba(27, 54, 93, 0); transform: scale(1.08); }
+            100% { box-shadow: 0 0 0 0 rgba(27, 54, 93, 0); transform: scale(1); }
+        }
+        .is-speaking {
+            animation: mic-pulse 1.2s infinite;
+            background-color: #1b365d !important;
+            color: #ffffff !important;
+            border-color: #1b365d !important;
+        }
+        .active-card-highlight {
+            outline: 2px solid #0284c7 !important;
+            background-color: #f0f9ff !important;
+        }
+        @keyframes eq-bar {
+            0%, 100% { height: 4px; }
+            50% { height: 16px; }
+        }
+        .eq-bar-1 { animation: eq-bar 0.7s infinite ease-in-out; }
+        .eq-bar-2 { animation: eq-bar 0.5s infinite ease-in-out 0.15s; }
+        .eq-bar-3 { animation: eq-bar 0.8s infinite ease-in-out 0.3s; }
+        .eq-bar-4 { animation: eq-bar 0.6s infinite ease-in-out 0.1s; }
+
+        .karaoke-word {
+            transition: all 0.15s ease;
+            border-radius: 3px;
+            padding: 0 2px;
+        }
+        .karaoke-word.active-word {
+            background-color: #fde047;
+            color: #0f172a;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col pb-24">
+
+    <!-- Sticky Control, Credits & Telegram Bar -->
+    <header class="sticky top-0 z-40 bg-slideNavy-900 text-white shadow-lg border-b border-slideNavy-800">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- Brand & Persistent Student Credits -->
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-white text-slideNavy-900 flex items-center justify-center font-english font-black text-2xl shadow shrink-0">
+                    5
+                </div>
+                <div>
+                    <h1 class="text-sm sm:text-lg font-extrabold leading-tight text-white">
+                        Logical Division of Ideas <span class="text-sky-300 font-arabic font-semibold text-xs sm:text-sm">| التقسيم المنطقي للأفكار</span>
+                    </h1>
+                    <div class="flex flex-wrap items-center gap-2 mt-1.5">
+                        <span class="text-xs text-sky-100 bg-slideNavy-950/85 px-3 py-1 rounded-full border border-sky-400/30 flex flex-wrap items-center gap-1.5">
+                            <span>©</span>
+                            <span id="copyright-display" class="font-bold">إعداد الطالب حسين علي الموسوي • قناتي التلكرام: جامعة المستقبل / كلية التربية الأنكليزي</span>
+                            <a id="telegram-channel-link" href="https://t.me/QWE_20011" target="_blank" rel="noopener noreferrer" class="text-amber-300 hover:text-white underline font-bold flex items-center gap-1">
+                                <span>رابط القناة المباشر</span>
+                                <span dir="ltr" class="font-english text-[11px]">(https://t.me/QWE_20011)</span>
+                            </a>
+                            <button type="button" onclick="copyTelegramLink()" class="text-[11px] bg-sky-600/40 hover:bg-sky-500 text-white px-2 py-0.5 rounded-full font-bold transition cursor-pointer" title="نسخ رابط القناة">
+                                نسخ الرابط
+                            </button>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Controls: Speed, Download HTML, Toggle Translations -->
+            <div class="flex flex-wrap items-center gap-2">
+                <div class="flex items-center bg-slideNavy-950 rounded-xl p-1 border border-slideNavy-700 text-xs">
+                    <span class="px-2 text-slate-300 hidden md:inline">السرعة:</span>
+                    <button type="button" onclick="setSpeechRate(0.75)" data-rate="0.75" class="rate-btn px-2 py-1 rounded-lg font-english font-bold text-slate-300 hover:text-white transition cursor-pointer">0.75x</button>
+                    <button type="button" onclick="setSpeechRate(1.0)" data-rate="1.0" class="rate-btn px-2 py-1 rounded-lg font-english font-bold bg-sky-500 text-white shadow transition cursor-pointer">1.0x</button>
+                    <button type="button" onclick="setSpeechRate(1.25)" data-rate="1.25" class="rate-btn px-2 py-1 rounded-lg font-english font-bold text-slate-300 hover:text-white transition cursor-pointer">1.25x</button>
+                </div>
+
+                <button type="button" onclick="downloadStandaloneHTML()" class="flex items-center gap-1.5 bg-amber-400 hover:bg-amber-300 text-slideNavy-950 text-xs sm:text-sm font-extrabold px-3.5 py-2 rounded-xl shadow transition cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                    <span>تنزيل الموقع (HTML)</span>
+                </button>
+
+                <button type="button" id="toggle-ar-btn" onclick="toggleAllTranslations()" class="flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl shadow transition cursor-pointer">
+                    <span id="toggle-ar-label">إخفاء الترجمة</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Slide Quick Navigation Strip -->
+        <nav class="bg-slideNavy-950 border-t border-slideNavy-800 overflow-x-auto">
+            <div class="max-w-7xl mx-auto px-4 py-2 flex items-center gap-2 min-w-max">
+                <span class="text-xs text-slate-400 ml-1">الشرائح:</span>
+                <button type="button" onclick="filterSlides('all')" data-filter="all" class="filter-pill text-xs font-bold px-3 py-1.5 rounded-lg bg-sky-500 text-white shadow cursor-pointer">الكل (7/7)</button>
+                <button type="button" onclick="filterSlides('slide-1')" data-filter="slide-1" class="filter-pill text-xs font-semibold px-3 py-1.5 rounded-lg bg-slideNavy-900 hover:bg-sky-600 text-slate-200 cursor-pointer">1/7 الغلاف</button>
+                <button type="button" onclick="filterSlides('slide-2')" data-filter="slide-2" class="filter-pill text-xs font-semibold px-3 py-1.5 rounded-lg bg-slideNavy-900 hover:bg-sky-600 text-slate-200 cursor-pointer">2/7 التعريف والأمثلة</button>
+                <button type="button" onclick="filterSlides('slide-3')" data-filter="slide-3" class="filter-pill text-xs font-semibold px-3 py-1.5 rounded-lg bg-slideNavy-900 hover:bg-sky-600 text-slate-200 cursor-pointer">3/7 هيكل الفقرة والنموذج</button>
+                <button type="button" onclick="filterSlides('slide-4')" data-filter="slide-4" class="filter-pill text-xs font-semibold px-3 py-1.5 rounded-lg bg-slideNavy-900 hover:bg-sky-600 text-slate-200 cursor-pointer">4/7 الترابط والضمائر</button>
+                <button type="button" onclick="filterSlides('slide-5')" data-filter="slide-5" class="filter-pill text-xs font-semibold px-3 py-1.5 rounded-lg bg-slideNavy-900 hover:bg-sky-600 text-slate-200 cursor-pointer">5/7 إشارات الانتقال</button>
+                <button type="button" onclick="filterSlides('slide-6')" data-filter="slide-6" class="filter-pill text-xs font-semibold px-3 py-1.5 rounded-lg bg-slideNavy-900 hover:bg-sky-600 text-slate-200 cursor-pointer">6/7 جدول الإشارات</button>
+                <button type="button" onclick="filterSlides('slide-7')" data-filter="slide-7" class="filter-pill text-xs font-semibold px-3 py-1.5 rounded-lg bg-slideNavy-900 hover:bg-sky-600 text-slate-200 cursor-pointer">7/7 الخلاصة</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main 7 Presentation Slides Container -->
+    <main id="slides-wrapper" class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-8 space-y-10">
+
+        <!-- SLIDE 1 / 7 : COVER SLIDE -->
+        <section id="slide-1" class="slide-section presentation-slide rounded-2xl overflow-hidden flex flex-col justify-between min-h-[420px]">
+            <div class="px-6 sm:px-10 pt-6 flex items-center justify-between">
+                <button type="button" onclick="readSlideById('slide-1', this)" class="flex items-center gap-1.5 bg-slideNavy-900 hover:bg-slideNavy-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl shadow-sm transition cursor-pointer">
+                    <span>🎙️ قراءة الشريحة كاملة</span>
+                </button>
+                <span class="en-text text-xs font-bold text-slate-400">Slide 1</span>
+            </div>
+
+            <div class="px-6 sm:px-14 py-10 flex flex-col md:flex-row items-start md:items-center gap-8" dir="ltr">
+                <div class="w-24 h-24 sm:w-32 sm:h-32 rounded-3xl bg-slideNavy-900 text-white flex items-center justify-center font-english font-black text-5xl sm:text-7xl shadow-xl shrink-0 border-b-8 border-sky-500">
+                    5
+                </div>
+
+                <div class="flex-1 space-y-5 w-full">
+                    <div class="text-item-card p-3 rounded-xl transition">
+                        <div class="flex items-center justify-between gap-4">
+                            <h2 class="en-text text-3xl sm:text-5xl font-black text-slideNavy-900 tracking-tight">
+                                Logical Division of Ideas
+                            </h2>
+                            <button type="button" onclick="speakText('Logical Division of Ideas', this, this.closest('.text-item-card'))" class="mic-btn w-11 h-11 rounded-xl shrink-0 bg-slideNavy-50 hover:bg-slideNavy-900 text-slideNavy-900 hover:text-white border border-slideNavy-200 flex items-center justify-center transition shadow-sm cursor-pointer" title="استمع للنطق">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 10v2a7 7 0 01-14 0v-2M12 19v4m-4 0h8"></path></svg>
+                            </button>
+                        </div>
+                        <div class="ar-translation mt-2">
+                            <p class="ar-text text-xl sm:text-2xl font-extrabold text-sky-700">التقسيم المنطقي للأفكار</p>
+                        </div>
+                    </div>
+
+                    <div class="h-1.5 w-28 bg-sky-500 rounded-full"></div>
+
+                    <div class="text-item-card p-3 rounded-xl transition">
+                        <div class="flex items-center justify-between gap-4">
+                            <p class="en-text text-lg sm:text-2xl font-medium text-slate-600">
+                                Organizing a paragraph, coherence, and transition signals
+                            </p>
+                            <button type="button" onclick="speakText('Organizing a paragraph, coherence, and transition signals', this, this.closest('.text-item-card'))" class="mic-btn w-10 h-10 rounded-xl shrink-0 bg-slideNavy-50 hover:bg-slideNavy-900 text-slideNavy-900 hover:text-white border border-slideNavy-200 flex items-center justify-center transition shadow-sm cursor-pointer" title="استمع للنطق">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 10v2a7 7 0 01-14 0v-2M12 19v4m-4 0h8"></path></svg>
+                            </button>
+                        </div>
+                        <div class="ar-translation mt-1.5">
+                            <p class="ar-text text-base sm:text-lg font-bold text-slate-600">تنظيم الفقرة، الترابط المنطقي (التماسك)، وإشارات الانتقال</p>
+                        </div>
+                    </div>
+
+                    <div class="text-item-card bg-slideNavy-50 border border-slideNavy-100 p-3.5 rounded-xl inline-block w-full">
+                        <div class="flex items-center justify-between gap-4">
+                            <p class="en-text text-sm sm:text-base font-bold text-slideNavy-800">
+                                Based on Chapter 5 - Part I: The Paragraph
+                            </p>
+                            <button type="button" onclick="speakText('Based on Chapter 5 - Part 1: The Paragraph', this, this.closest('.text-item-card'))" class="mic-btn w-9 h-9 rounded-lg shrink-0 bg-white hover:bg-slideNavy-900 text-slideNavy-900 hover:text-white border border-slideNavy-200 flex items-center justify-center transition shadow-sm cursor-pointer" title="استمع للنطق">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 10v2a7 7 0 01-14 0v-2M12 19v4m-4 0h8"></path></svg>
+                            </button>
+                        </div>
+                        <div class="ar-translation mt-1">
+                            <p class="ar-text text-xs sm:text-sm font-semibold text-slate-600">مبني على الفصل الخامس - الجزء الأول: الفقرة (The Paragraph)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-slate-50 border-t border-slate-200 px-6 sm:px-10 py-3 flex items-center justify-between text-xs text-slate-500" dir="ltr">
+                <span class="en-text font-medium">Chapter 5 | Logical Division of Ideas</span>
+                <span class="en-text font-bold text-slideNavy-900">1 / 7</span>
+            </div>
+        </section>
+
+        <!-- SLIDE 2 / 7 : WHAT IS LOGICAL DIVISION OF IDEAS? -->
+        <section id="slide-2" class="slide-section presentation-slide rounded-2xl overflow-hidden flex flex-col justify-between">
+            <div class="px-6 sm:px-10 pt-6 pb-4 border-b border-slate-200 bg-white">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                    <button type="button" onclick="readSlideById('slide-2', this)" class="flex items-center gap-1.5 bg-slideNavy-900 hover:bg-slideNavy-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl shadow-sm transition cursor-pointer">
+                        <span>🎙️ قراءة الشريحة كاملة</span>
+                    </button>
+                    <span class="en-text text-xs font-bold text-slideNavy-900 bg-slideNavy-50 px-3 py-1 rounded-lg border border-slideNavy-100">Slide 2 / 7</span>
+                </div>
+                <div class="text-item-card p-2 rounded-xl" dir="ltr">
+                    <div class="flex items-center justify-between gap-4">
+                        <h2 class="en-text text-2xl sm:text-3xl font-extrabold text-slideNavy-900">
+                            What Is Logical Division of Ideas?
+                        </h2>
+                        <button type="button" onclick="speakText('What Is Logical Division of Ideas?', this, this.closest('.text-item-card'))" class="mic-btn w-10 h-10 rounded-xl shrink-0 bg-slideNavy-50 hover:bg-slideNavy-900 text-slideNavy-900 hover:text-white border border-slideNavy-200 flex items-center justify-center transition shadow-sm cursor-pointer">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 10v2a7 7 0 01-14 0v-2M12 19v4m-4 0h8"></path></svg>
+                        </button>
+                    </div>
+                    <div class="ar-translation mt-1">
+                        <p class="ar-text text-lg font-bold text-sky-700">ما هو التقسيم المنطقي للأفكار؟</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-6 sm:p-10 space-y-6" dir="ltr">
+                <div class="text-item-card bg-slideNavy-50 border-l-4 border-slideNavy-900 rounded-r-2xl p-4 sm:p-5">
+                    <div class="flex items-center justify-between gap-4">
+                        <p class="en-text text-base sm:text-lg font-bold text-slideNavy-950">
+                            A pattern of organization in which you divide a topic into points and discuss each point separately.
+                        </p>
+                        <button type="button" onclick="speakText('A pattern of organization in which you divide a topic into points and discuss each point separately.', this, this.closest('.text-item-card'))" class="mic-btn w-10 h-10 rounded-xl shrink-0 bg-white hover:bg-slideNavy-900 text-slideNavy-900 hover:text-white border border-slideNavy-200 flex items-center justify-center transition shadow-sm cursor-pointer">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 10v2a7 7 0 01-14 0v-2M12 19v4m-4 0h8"></path></svg>
+                        </button>
+                    </div>
+                    <div class="ar-translation mt-2.5 pt-2.5 border-t border-slideNavy-200/70">
+                        <p class="ar-text text-sm sm:text-base font-semibold text-slate-700">
+                            هو نمط من أنماط التنظيم تقوم فيه بتقسيم الموضوع إلى عدة نقاط ومناقشة كل نقطة على حدة (بشكل منفصل).
+                        </p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    <div class="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-5 space-y-3 shadow-sm">
+                        <div class="text-item-card pb-2 border-b border-slate-200">
+                            <div class="flex items-center justify-between gap-3">
+                                <h3 class="en-text text-lg font-extrabold text-slideNavy-900">Sample topics you can divide:</h3>
+                                <button type="button" onclick="speakText('Sample topics you can divide:', this, this.closest('.text-item-card'))" class="mic-btn w-9 h-9 rounded-lg shrink-0 bg-slideNavy-50 hover:bg-slideNavy-900 text-slideNavy-900 hover:text-white border border-slideNavy-200 flex items-center justify-center transition cursor-pointer">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 10v2a7 7 0 01-14 0v-2M12 19v4m-4 0h8"></path></svg>
+                                </button>
+                            </div>
+                            <div class="ar-translation mt-1">
+                                <p class="ar-text text-xs sm:text-sm font-bold text-slate-500">أمثلة لمواضيع يمكنك تقسيمها:</p>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-2.5" id="slide2-bullets"></ul>
+                    </div>
+
+                    <div class="lg:col-span-5 bg-slate-50 border-2 border-slideNavy-900/20 rounded-2xl p-5 space-y-3.5 shadow-sm">
+                        <div class="text-item-card bg-slideNavy-900 text-white rounded-xl p-3.5">
+                            <div class="flex items-center justify-between gap-3">
+                                <h3 class="en-text text-base sm:text-lg font-extrabold">Topic sentence examples</h3>
+                                <button type="button" onclick="speakText('Topic sentence examples', this, this.closest('.text-item-card'))" class="mic-btn w-9 h-9 rounded-lg shrink-0 bg-white/15 hover:bg-sky-500 text-white border border-white/25 flex items-center justify-center transition cursor-pointer">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 10v2a7 7 0 01-14 0v-2M12 19v4m-4 0h8"></path></svg>
+                                </button>
+                            </div>
+                            <div class="ar-translation mt-1">
+                                <p class="ar-text text-xs font-bold text-sky-200">أمثلة على الجملة الرئيسية (Topic Sentence)</p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-3" id="slide2-examples"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-slate-50 border-t border-slate-200 px-6 sm:px-10 py-3 flex items-center justify-between text-xs text-slate-500" dir="ltr">
+                <span class="en-text font-medium">Chapter 5 | Logical Division of Ideas</span>
+                <span class="en-text font-bold text-slideNavy-900">2 / 7</span>
+            </div>
+        </section>
+
+        <!-- SLIDE 3 / 7 : PARAGRAPH STRUCTURE & THE MODEL -->
+        <section id="slide-3" class="slide-section presentation-slide rounded-2xl overflow-hidden flex flex-col justify-between">
+            <div class="px-6 sm:px-10 pt-6 pb-4 border-b border-slate-200 bg-white">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                    <button type="button" onclick="readSlideById('slide-3', this)" class="flex items-center gap-1.5 bg-slideNavy-900 hover:bg-slideNavy-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl shadow-sm transition cursor-pointer">
+                        <span>🎙️ قراءة الشريحة كاملة</span>
+                    </button>
+                    <span class="en-text text-xs font-bold text-slideNavy-900 bg-slideNavy-50 px-3 py-1 rounded-lg border border-slideNavy-100">Slide 3 / 7</span>
+                </div>
+                <div class="text-item-card p-2 rounded-xl" dir="ltr">
+                    <div class="flex items-center justify-between gap-4">
+                        <h2 class="en-text text-2xl sm:text-3xl font-extrabold text-slideNavy-900">
+                            Paragraph Structure &amp; the Model
+                        </h2>
+                        <button type="button" onclick="speakText('Paragraph Structure and the Model', this, this.closest('.text-item-card'))" class="mic-btn w-10 h-10 rounded-xl shrink-0 bg-slideNavy-50 hover:bg-slideNavy-900 text-slideNavy-900 hover:text-white border border-slideNavy-200 flex items-center justify-center transition shadow-sm cursor-pointer">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 10v2a7 7 0 01-14 0v-2M12 19v4m-4 0h8"></path></svg>
+                        </button>
+                    </div>
+                    <div class="ar-translation mt-1">
+                        <p class="ar-text text-lg font-bold text-sky-700">هيكل الفقرة والنموذج التطبيقي</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-7 items-start" dir="ltr">
+                <div class="lg:col-span-6 space-y-3.5" id="slide3-steps"></div>
+
+                <div class="lg:col-span-6 bg-slideNavy-50 border-2 border-slideNavy-900/20 rounded-2xl p-5 space-y-3.5 shadow-sm">
+                    <div class="text-item-card bg-slideNavy-900 text-white rounded-xl p-4">
+                        <div class="flex items-center justify-between gap-3">
+                            <h3 class="en-text text-base sm:text-lg font-extrabold">
+                                Model: "Why I Don't Have a Credit Card"
+                            </h3>
+                            <button type="button" onclick="speakText('Model: Why I Don\'t Have a Credit Card', this, this.closest('.text-item-card'))" class="mic-btn w-9 h-9 rounded-lg shrink-0 bg-white/15 hover:bg-sky-500 text-white border border-white/25 flex items-center justify-center transition cursor-pointer">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 10v2a7 7 0 01-14 0v-2M12 19v4m-4 0h8"></path></svg>
+                            </button>
+                        </div>
+                        <div class="ar-translation mt-1">
+                            <p class="ar-text text-xs sm:text-sm font-bold text-sky-200">نموذج تطبيقي: "لماذا لا أمتلك بطاقة ائتمان"</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3" id="slide3-model"></div>
+                </div>
+            </div>
+
+            <div class="bg-slate-50 border-t border-slate-200 px-6 sm:px-10 py-3 flex items-center justify-between text-xs text-slate-500" dir="ltr">
+                <span class="en-text font-medium">Chapter 5 | Logical Division of Ideas</span>
+                <span class="en-text font-bold text-slideNavy-900">3 / 7</span>
+            </div>
+        </section>
+
+        <!-- SLIDE 4 / 7 : COHERENCE: USING NOUNS & PRONOUNS CONSISTENTLY -->
+        <section id="slide-4" class="slide-section presentation-slide rounded-2xl overflow-hidden flex flex-col justify-between">
+            <div class="px-6 sm:px-10 pt-6 pb-4 border-b border-slate-200 bg-white">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                    <button type="button" onclick="readSlideById('slide-4', this)" class="flex items-center gap-1.5 bg-slideNavy-900 hover:bg-slideNavy-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl shadow-sm transition cursor-pointer">
+                        <span>🎙️ قراءة الشريحة كاملة</span>
+                    </button>
+                    <span class="en-text text-xs font-bold text-slideNavy-900 bg-slideNavy-50 px-3 py-1 rounded-lg border border-slideNavy-100">Slide 4 / 7</span>
+                </div>
+                <div class="text-item-card p-2 rounded-xl" dir="ltr">
+                    <div class="flex items-center justify-between gap-4">
+                        <h2 class="en-text text-2xl sm:text-3xl font-extrabold text-slideNavy-900">
+                            Coherence: Using Nouns &amp; Pronouns Consistently
+                        </h2>
+                        <button type="button" onclick="speakText('Coherence: Using Nouns and Pronouns Consistently', this, this.closest('.text-item-card'))" class="mic-btn w-10 h-10 rounded-xl shrink-0 bg-slideNavy-50 hover:bg-slideNavy-900 text-slideNavy-900 hover:text-white border border-slideNavy-200 flex items-center justify-center transition shadow-sm cursor-pointer">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 10v2a7 7 0 01-14 0v-2M12 19v4m-4 0h8"></path></svg>
+                        </button>
+                    </div>
+                    <div class="ar-translation mt-1">
+                        <p class="ar-text text-lg font-bold text-sky-700">الترابط (التماسك): استخدام الأسماء والضمائر بشكل متسق</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-6 sm:p-10 space-y-6" dir="ltr">
+                <div class="text-item-card bg-slideNavy-50 border-l-4 border-slideNavy-900 rounded-r-2xl p-4">
+                    <div class="flex items-center justify-between gap-4">
+                        <p class="en-text text-base sm:text-lg font-bold text-slideNavy-950">
+                            A coherent paragraph flows smoothly - one sentence leads naturally to the next.
+                        </p>
+                        <button type="button" onclick="speakText('A coherent paragraph flows smoothly - one sentence leads naturally to the next.', this, this.closest('.text-item-card'))" class="mic-btn w-10 h-10 rounded-xl shrink-0 bg-white hover:bg-slideNavy-900 text-slideNavy-900 hover:text-white border border-slideNavy-200 flex items-center justify-center transition shadow-sm cursor-pointer">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 10v2a7 7 0 01-14 0v-2M12 19v4m-4 0h8"></path></svg>
+                        </button>
+                    </div>
+                    <div class="ar-translation mt-2 pt-2 border-t border-slideNavy-200/70">
+                        <p class="ar-text text-sm sm:text-base font-semibold text-slate-700">
+                            الفقرة المترابطة تتدفق بسلاسة — حيث تقود كل جملة إلى الجملة التي تليها بشكل طبيعي.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5" id="slide4-three-cols"></div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5" id="slide4-comparison"></div>
+            </div>
+
+            <div class="bg-slate-50 border-t border-slate-200 px-6 sm:px-10 py-3 flex items-center justify-between text-xs text-slate-500" dir="ltr">
+                <span class="en-text font-medium">Chapter 5 | Logical Division of Ideas</span>
+                <span class="en-text font-bold text-slideNavy-900">4 / 7</span>
+            </div>
+        </section>
+
+        <!-- SLIDE 5 / 7 : TRANSITION SIGNALS -->
+        <section id="slide-5" class="slide-section presentation-slide rounded-2xl overflow-hidden flex flex-col justify-between">
+            <div class="px-6 sm:px-10 pt-6 pb-4 border-b border-slate-200 bg-white">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                    <button type="button" onclick="readSlideById('slide-5', this)" class="flex items-center gap-1.5 bg-slideNavy-900 hover:bg-slideNavy-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl shadow-sm transition cursor-pointer">
+                        <span>🎙️ قراءة الشريحة كاملة</span>
+                    </button>
+                    <span class="en-text text-xs font-bold text-slideNavy-900 bg-slideNavy-50 px-3 py-1 rounded-lg border border-slideNavy-100">Slide 5 / 7</span>
+                </div>
+                <div class="text-item-card p-2 rounded-xl" dir="ltr">
+                    <div class="flex items-center justify-between gap-4">
+                        <h2 class="en-text text-2xl sm:text-3xl font-extrabold text-slideNavy-900">
+                            Transition Signals
+                        </h2>
+                        <button type="button" onclick="speakText('Transition Signals', this, this.closest('.text-item-card'))" class="mic-btn w-10 h-10 rounded-xl shrink-0 bg-slideNavy-50 hover:bg-slideNavy-900 text-slideNavy-900 hover:text-white border border-slideNavy-200 flex items-center justify-center transition shadow-sm cursor-pointer">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 10v2a7 7 0 01-14 0v-2M12 19v4m-4 0h8"></path></svg>
+                        </button>
+                    </div>
+                    <div class="ar-translation mt-1">
+                        <p class="ar-text text-lg font-bold text-sky-700">إشارات الانتقال (أدوات الربط)</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-6 sm:p-10 space-y-6" dir="ltr">
+                <div class="space-y-3" id="slide5-intro"></div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    <div class="lg:col-span-6 bg-white border border-slate-200 rounded-2xl p-5 space-y-3 shadow-sm">
+                        <div class="text-item-card pb-2 border-b border-slate-200">
+                            <div class="flex items-center justify-between gap-3">
+                                <h3 class="en-text text-lg font-extrabold text-slideNavy-900">What each signal tells the reader</h3>
+                                <button type="button" onclick="speakText('What each signal tells the reader', this, this.closest('.text-item-card'))" class="mic-btn w-9 h-9 rounded-lg shrink-0 bg-slideNavy-50 hover:bg-slideNavy-900 text-slideNavy-900 hover:text-white border border-slideNavy-200 flex items-center justify-center transition cursor-pointer">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 10v2a7 7 0 01-14 0v-2M12 19v4m-4 0h8"></path></svg>
+                                </button>
+                            </div>
+                            <div class="ar-translation mt-1">
+                                <p class="ar-text text-xs sm:text-sm font-bold text-slate-500">ماذا تخبر كل إشارة القارئ:</p>
+                            </div>
+                        </div>
+                        <div class="space-y-2.5" id="slide5-signals"></div>
+                    </div>
+
+                    <div class="lg:col-span-6 bg-slideNavy-50 border-2 border-slideNavy-900/20 rounded-2xl p-5 space-y-3.5 shadow-sm">
+                        <div class="text-item-card bg-slideNavy-900 text-white rounded-xl p-3.5">
+                            <div class="flex items-center justify-between gap-3">
+                                <h3 class="en-text text-base sm:text-lg font-extrabold">Compare: Men and Women Shoppers</h3>
+                                <button type="button" onclick="speakText('Compare: Men and Women Shoppers', this, this.closest('.text-item-card'))" class="mic-btn w-9 h-9 rounded-lg shrink-0 bg-white/15 hover:bg-sky-500 text-white border border-white/25 flex items-center justify-center transition cursor-pointer">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 10v2a7 7 0 01-14 0v-2M12 19v4m-4 0h8"></path></svg>
+                                </button>
+                            </div>
+                            <div class="ar-translation mt-1">
+                                <p class="ar-text text-xs font-bold text-sky-200">مقارنة: المتسوقون من الرجال والنساء</p>
+                            </div>
+                        </div>
+                        <div class="space-y-3" id="slide5-compare"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-slate-50 border-t border-slate-200 px-6 sm:px-10 py-3 flex items-center justify-between text-xs text-slate-500" dir="ltr">
+                <span class="en-text font-medium">Chapter 5 | Logical Division of Ideas</span>
+                <span class="en-text font-bold text-slideNavy-900">5 / 7</span>
+            </div>
+        </section>
+
+        <!-- SLIDE 6 / 7 : TRANSITION SIGNALS CHART (3-COLUMN TABLE) -->
+        <section id="slide-6" class="slide-section presentation-slide rounded-2xl overflow-hidden flex flex-col justify-between">
+            <div class="px-6 sm:px-10 pt-6 pb-4 border-b border-slate-200 bg-white">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                    <button type="button" onclick="readSlideById('slide-6', this)" class="flex items-center gap-1.5 bg-slideNavy-900 hover:bg-slideNavy-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl shadow-sm transition cursor-pointer">
+                        <span>🎙️ قراءة الشريحة كاملة</span>
+                    </button>
+                    <span class="en-text text-xs font-bold text-slideNavy-900 bg-slideNavy-50 px-3 py-1 rounded-lg border border-slideNavy-100">Slide 6 / 7</span>
+                </div>
+                <div class="text-item-card p-2 rounded-xl" dir="ltr">
+                    <div class="flex items-center justify-between gap-4">
+                        <h2 class="en-text text-2xl sm:text-3xl font-extrabold text-slideNavy-900">
+                            Transition Signals Chart
+                        </h2>
+                        <button type="button" onclick="speakText('Transition Signals Chart', this, this.closest('.text-item-card'))" class="mic-btn w-10 h-10 rounded-xl shrink-0 bg-slideNavy-50 hover:bg-slideNavy-900 text-slideNavy-900 hover:text-white border border-slideNavy-200 flex items-center justify-center transition shadow-sm cursor-pointer">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 10v2a7 7 0 01-14 0v-2M12 19v4m-4 0h8"></path></svg>
+                        </button>
+                    </div>
+                    <div class="ar-translation mt-1">
+                        <p class="ar-text text-lg font-bold text-sky-700">جدول إشارات الانتقال الشامل</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-4 sm:p-8" dir="ltr">
+                <div class="overflow-x-auto rounded-xl border border-slate-300 shadow-sm">
+                    <table class="w-full text-left border-collapse min-w-[740px]">
+                        <thead>
+                            <tr class="bg-slideNavy-900 text-white text-sm">
+                                <th class="p-3.5 font-english font-bold w-[26%] border-r border-slideNavy-700">
+                                    Purpose
+                                    <span class="ar-translation block font-arabic font-normal text-sky-200 text-xs mt-0.5 text-right" dir="rtl">الوظيفة / الغرض</span>
+                                </th>
+                                <th class="p-3.5 font-english font-bold w-[40%] border-r border-slideNavy-700">
+                                    Sentence connectors
+                                    <span class="ar-translation block font-arabic font-normal text-sky-200 text-xs mt-0.5 text-right" dir="rtl">روابط الجمل</span>
+                                </th>
+                                <th class="p-3.5 font-english font-bold w-[34%]">
+                                    Conjunctions / Others
+                                    <span class="ar-translation block font-arabic font-normal text-sky-200 text-xs mt-0.5 text-right" dir="rtl">أدوات العطف / أخرى</span>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody id="slide6-table-body" class="divide-y divide-slate-300 bg-white text-sm"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="bg-slate-50 border-t border-slate-200 px-6 sm:px-10 py-3 flex items-center justify-between text-xs text-slate-500" dir="ltr">
+                <span class="en-text font-medium">Chapter 5 | Logical Division of Ideas</span>
+                <span class="en-text font-bold text-slideNavy-900">6 / 7</span>
+            </div>
+        </section>
+
+        <!-- SLIDE 7 / 7 : KEY TAKEAWAYS & DARK NAVY BANNER -->
+        <section id="slide-7" class="slide-section presentation-slide rounded-2xl overflow-hidden flex flex-col justify-between">
+            <div class="px-6 sm:px-10 pt-6 pb-4 border-b border-slate-200 bg-white">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                    <button type="button" onclick="readSlideById('slide-7', this)" class="flex items-center gap-1.5 bg-slideNavy-900 hover:bg-slideNavy-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl shadow-sm transition cursor-pointer">
+                        <span>🎙️ قراءة الشريحة كاملة</span>
+                    </button>
+                    <span class="en-text text-xs font-bold text-slideNavy-900 bg-slideNavy-50 px-3 py-1 rounded-lg border border-slideNavy-100">Slide 7 / 7</span>
+                </div>
+                <div class="text-item-card p-2 rounded-xl" dir="ltr">
+                    <div class="flex items-center justify-between gap-4">
+                        <h2 class="en-text text-2xl sm:text-3xl font-extrabold text-slideNavy-900">
+                            Key Takeaways
+                        </h2>
+                        <button type="button" onclick="speakText('Key Takeaways', this, this.closest('.text-item-card'))" class="mic-btn w-10 h-10 rounded-xl shrink-0 bg-slideNavy-50 hover:bg-slideNavy-900 text-slideNavy-900 hover:text-white border border-slideNavy-200 flex items-center justify-center transition shadow-sm cursor-pointer">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 10v2a7 7 0 01-14 0v-2M12 19v4m-4 0h8"></path></svg>
+                        </button>
+                    </div>
+                    <div class="ar-translation mt-1">
+                        <p class="ar-text text-lg font-bold text-sky-700">أهم النقاط المستفادة (الخلاصة)</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-6 sm:p-10 space-y-6" dir="ltr">
+                <ul class="space-y-3" id="slide7-bullets"></ul>
+
+                <div class="text-item-card bg-slideNavy-900 text-white rounded-2xl p-5 sm:p-6 shadow-lg border border-slideNavy-800">
+                    <div class="flex items-center justify-between gap-4">
+                        <p class="en-text text-base sm:text-xl font-extrabold text-white leading-relaxed">
+                            Next: choose a sample topic, find 3+ points with an example for each, then outline.
+                        </p>
+                        <button type="button" onclick="speakText('Next: choose a sample topic, find 3 or more points with an example for each, then outline.', this, this.closest('.text-item-card'))" class="mic-btn w-11 h-11 rounded-xl shrink-0 bg-white/15 hover:bg-sky-500 text-white border border-white/25 flex items-center justify-center transition shadow-sm cursor-pointer">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 10v2a7 7 0 01-14 0v-2M12 19v4m-4 0h8"></path></svg>
+                        </button>
+                    </div>
+                    <div class="ar-translation mt-3 pt-3 border-t border-slideNavy-700">
+                        <p class="ar-text text-sm sm:text-base font-bold text-sky-200">
+                            الخطوة التالية: اختر موضوعاً نموذجياً، وحدد ٣ نقاط أو أكثر مع مثال لكل نقطة، ثم اكتب مخطط الفقرة (Outline).
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-slate-50 border-t border-slate-200 px-6 sm:px-10 py-3 flex items-center justify-between text-xs text-slate-500" dir="ltr">
+                <span class="en-text font-medium">Chapter 5 | Logical Division of Ideas</span>
+                <span class="en-text font-bold text-slideNavy-900">7 / 7</span>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer with Author Credits & Direct Telegram Channel Link -->
+    <footer class="bg-slideNavy-950 text-slate-300 border-t border-slideNavy-800 mt-8">
+        <div class="max-w-6xl mx-auto px-4 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-right">
+            <div class="space-y-1.5">
+                <p class="text-sm font-extrabold text-white" id="footer-copyright-text">إعداد الطالب حسين علي الموسوي © 2026</p>
+                <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 text-xs text-sky-200">
+                    <span>قناتي التلكرام: جامعة المستقبل / كلية التربية الأنكليزي</span>
+                    <span>—</span>
+                    <a id="footer-telegram-link" href="https://t.me/QWE_20011" target="_blank" rel="noopener noreferrer" class="text-amber-300 hover:text-white underline font-bold">
+                        https://t.me/QWE_20011
+                    </a>
+                    <button type="button" onclick="copyTelegramLink()" class="bg-slideNavy-800 hover:bg-sky-600 text-white px-2.5 py-1 rounded-lg text-[11px] font-bold transition cursor-pointer">
+                        نسخ الرابط
+                    </button>
+                </div>
+                <p class="text-xs text-slate-400">Chapter 5: Logical Division of Ideas • عرض تفاعلي ناطق ومترجم مطابق لملف المحاضرة</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Mini Audio Player -->
+    <div id="floating-player" class="fixed bottom-4 inset-x-4 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 sm:w-full sm:max-w-2xl z-50 hidden bg-slideNavy-950/95 backdrop-blur-md text-white rounded-2xl p-3.5 shadow-2xl border border-sky-400/40">
+        <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0 flex-1">
+                <div class="w-10 h-10 rounded-xl bg-sky-500/20 border border-sky-400/30 flex items-end justify-center gap-1 p-2.5 shrink-0">
+                    <span class="w-1 bg-sky-400 rounded-full eq-bar-1"></span>
+                    <span class="w-1 bg-sky-300 rounded-full eq-bar-2"></span>
+                    <span class="w-1 bg-sky-400 rounded-full eq-bar-3"></span>
+                    <span class="w-1 bg-sky-300 rounded-full eq-bar-4"></span>
+                </div>
+                <div class="min-w-0 flex-1">
+                    <span id="player-engine-badge" class="text-[10px] font-bold bg-sky-500/30 text-sky-200 px-2 py-0.5 rounded-full">جاري القراءة الصوتية</span>
+                    <p id="player-current-text" class="en-text text-xs sm:text-sm font-semibold text-slate-100 truncate mt-1">...</p>
+                    <p id="player-sandbox-hint" class="hidden ar-text text-[11px] font-bold text-amber-300 mt-1">
+                        ملاحظة: إذا كانت نافذة المعاينة تكتم الصوت، اضغط <button type="button" onclick="downloadStandaloneHTML()" class="underline text-amber-200 hover:text-white cursor-pointer">(تنزيل الموقع HTML)</button> بالأعلى وافتحه في متصفح Chrome/Safari وسيعمل الصوت فوراً 🔊
+                    </p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+                <button type="button" onclick="togglePauseResume()" class="px-3 py-2 rounded-xl bg-slideNavy-800 hover:bg-sky-600 text-white text-xs font-bold border border-slideNavy-700 transition cursor-pointer">
+                    <span id="pause-icon">⏸ إيقاف</span>
+                </button>
+                <button type="button" onclick="stopAllAudio()" class="px-3 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold shadow transition cursor-pointer">
+                    <span>⏹ إنهاء</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Box -->
+    <div id="toast-box" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2 bg-slideNavy-900 text-white text-xs sm:text-sm font-bold px-5 py-3 rounded-full shadow-2xl border border-sky-400/40">
+        <span id="toast-msg">تم التحديث</span>
+    </div>
+
+    <script>
+        // =========================================================
+        // 1. EXACT SLIDE CONTENT FROM PDF (PAGES 2 TO 7) + TRANSLATIONS
+        // =========================================================
+        const slide2Bullets = [
+            { en: "reasons for owning a cell phone, for being a vegetarian", ar: "أسباب امتلاك هاتف محمول، أو أسباب كونك نباتياً" },
+            { en: "kinds of teachers, shoppers, friends, foods", ar: "أنواع المعلمين، المتسوقين، الأصدقاء، والأطعمة" },
+            { en: "types of books, movies, music I like", ar: "أصناف الكتب، الأفلام، والموسيقى التي أحبها" },
+            { en: "advantages of living in a small town / dormitory", ar: "مزايا السكن في بلدة صغيرة / السكن الجامعي" },
+            { en: "disadvantages of being an only / youngest child", ar: "سلبيات كونك الطفل الوحيد / الطفل الأصغر" },
+            { en: "qualities of a good boss, nurse, friend", ar: "صفات المدير الجيد، الممرض/ة، أو الصديق" }
+        ];
+
+        const slide2Examples = [
+            { en: "A good boss has three qualities.", ar: "للمدير الجيد ثلاث صفات." },
+            { en: "Living in a college dormitory has several advantages.", ar: "السكن في القسم الداخلي للكلية له عدة مزايا." },
+            { en: "There are four main styles of Chinese food.", ar: "هناك أربعة أنماط رئيسية للطعام الصيني." }
+        ];
+
+        const slide3Steps = [
+            {
+                num: "1",
+                titleEn: "Topic sentence",
+                titleAr: "الجملة الرئيسية (Topic Sentence)",
+                descEn: "States the topic and the number of points",
+                descAr: "تحدد موضوع الفقرة وتذكر عدد النقاط"
+            },
+            {
+                num: "2",
+                titleEn: "Signal words",
+                titleAr: "كلمات الإشارة (Signal Words)",
+                descEn: "The first reason..., Another..., In addition, Furthermore, Moreover",
+                descAr: "السبب الأول...، سبب آخر...، بالإضافة إلى ذلك، علاوة على ذلك، فضلاً عن ذلك"
+            },
+            {
+                num: "3",
+                titleEn: "Support",
+                titleAr: "الدعم والتوضيح (Support)",
+                descEn: "Each point backed by an example or a statistic",
+                descAr: "كل نقطة مدعومة بمثال توضيحي أو إحصائية"
+            },
+            {
+                num: "4",
+                titleEn: "Concluding sentence",
+                titleAr: "الجملة الختامية (Concluding Sentence)",
+                descEn: "To sum up... / In brief... / For all these reasons...",
+                descAr: "وخلاصة القول... / باختصار... / لكل هذه الأسباب..."
+            }
+        ];
+
+        const slide3Model = [
+            {
+                tagEn: "Topic sentence:",
+                tagAr: "الجملة الرئيسية:",
+                en: "There are three reasons I don't have a credit card.",
+                ar: "هناك ثلاثة أسباب تجعلني لا أمتلك بطاقة ائتمان."
+            },
+            {
+                tagEn: "Reason 1:",
+                tagAr: "السبب الأول:",
+                en: "Plastic makes it too easy to buy things I can't afford. Example: $75.00 pink sandals.",
+                ar: "البطاقة البلاستيكية تجعل من السهل جداً شراء أشياء لا أستطيع تحمّل كلفتها. مثال: صندل وردي بسعر 75.00 دولاراً."
+            },
+            {
+                tagEn: "Reason 2:",
+                tagAr: "السبب الثاني:",
+                en: "I would end up in debt. Example: Sara owes $4,000 on her card.",
+                ar: "سينتهي بي الأمر غارقاً في الديون. مثال: سارة مدينة بمبلغ 4,000 دولار على بطاقتها."
+            },
+            {
+                tagEn: "Reason 3:",
+                tagAr: "السبب الثالث:",
+                en: "The fine print is hard to understand. Example: a late payment can raise the interest rate.",
+                ar: "الشروط المكتوبة بخط صغير يصعب فهمها. مثال: التأخر في الدفع يمكن أن يرفع سعر الفائدة."
+            },
+            {
+                tagEn: "Conclusion:",
+                tagAr: "الخاتمة:",
+                en: "Credit cards are \"a plastic ticket to financial disaster.\"",
+                ar: "بطاقات الائتمان هي «تذكرة بلاستيكية نحو كارثة مالية»."
+            }
+        ];
+
+        const slide4ThreeCols = [
+            {
+                headEn: "3 ways to get coherence",
+                headAr: "٣ طرق لتحقيق الترابط",
+                items: [
+                    { en: "Use nouns and pronouns consistently", ar: "استخدام الأسماء والضمائر بشكل متسق" },
+                    { en: "Use transition signals", ar: "استخدام إشارات الانتقال" },
+                    { en: "Use a logical order (e.g., logical division)", ar: "استخدام ترتيب منطقي (مثل: التقسيم المنطقي)" }
+                ]
+            },
+            {
+                headEn: "Keep it consistent",
+                headAr: "حافظ على الاتساق",
+                items: [
+                    { en: "Start with a plural noun? Stay plural.", ar: "بدأت باسم جمع؟ استمر بالجمع." },
+                    { en: "Do not switch from you to they or he for no reason.", ar: "لا تنتقل من ضمير المخاطب (you) إلى (they) أو (he) دون سبب." }
+                ]
+            },
+            {
+                headEn: "Tip",
+                headAr: "نصيحة مهمة",
+                items: [
+                    { en: "Use plural nouns for groups of people.", ar: "استخدم أسماء الجمع لمجموعات الأشخاص." },
+                    { en: "They / them / their are less awkward than he or she / his or her.", ar: "ضمائر (they / them / their) أقل ركاكة من (he or she / his or her)." }
+                ]
+            }
+        ];
+
+        const slide4Comparison = [
+            {
+                badgeEn: "AWKWARD",
+                badgeAr: "صياغة ركيكة",
+                type: "awkward",
+                en: "An employee must wear his or her ID badge at all times.",
+                ar: "يجب على الموظف ارتداء بطاقة هويته أو هويتها في جميع الأوقات."
+            },
+            {
+                badgeEn: "BETTER",
+                badgeAr: "صياغة أفضل",
+                type: "better",
+                en: "Employees must wear their ID badges at all times.",
+                ar: "يجب على الموظفين ارتداء بطاقات هوياتهم في جميع الأوقات."
+            }
+        ];
+
+        const slide5Intro = [
+            {
+                en: "Words and phrases that connect the idea in one sentence with the idea in another.",
+                ar: "هي كلمات وعبارات تربط الفكرة الموجودة في جملة ما بالفكرة الموجودة في جملة أخرى."
+            },
+            {
+                en: "They work like traffic signals: they tell the reader when to slow down, turn around, and stop.",
+                ar: "إنها تعمل مثل إشارات المرور: فهي تخبر القارئ متى يبطئ، ومتى يلتف، ومتى يتوقف."
+            }
+        ];
+
+        const slide5Signals = [
+            { en: "First of all: look for the first main point", ar: "أولاً وقبل كل شيء (First of all): ابحث عن النقطة الرئيسية الأولى" },
+            { en: "For example / For instance: look for an example", ar: "على سبيل المثال (For example / For instance): ابحث عن مثال" },
+            { en: "Therefore / As a result: this is a result or consequence", ar: "لذلك / ونتيجة لذلك (Therefore / As a result): هذه نتيجة أو عاقبة" },
+            { en: "Furthermore / Moreover: look for another similar idea", ar: "علاوة على ذلك / فضلاً عن ذلك (Furthermore / Moreover): ابحث عن فكرة أخرى مشابهة" },
+            { en: "On the other hand: look for a contrasting idea", ar: "من ناحية أخرى (On the other hand): ابحث عن فكرة متناقضة" }
+        ];
+
+        const slide5Compare = [
+            { en: "Paragraph 1 has no signals - ideas feel like sudden jumps.", ar: "الفقرة الأولى لا تحتوي على إشارات — فتبدو الأفكار وكأنها قفزات مفاجئة." },
+            { en: "Paragraph 2 adds First of all, For example, Therefore, Furthermore, On the other hand, Moreover, As a result.", ar: "الفقرة الثانية تضيف: أولاً، على سبيل المثال، لذلك، علاوة على ذلك، من ناحية أخرى، فضلاً عن ذلك، ونتيجة لذلك." },
+            { en: "Paragraph 2 is easier to read and understand because each signal shows how one idea relates to the next.", ar: "الفقرة الثانية أسهل في القراءة والفهم لأن كل إشارة توضح كيف ترتبط كل فكرة بالفكرة التي تليها." }
+        ];
+
+        const slide6TableRows = [
+            {
+                purposeEn: "List ideas in time order",
+                purposeAr: "سرد الأفكار حسب الترتيب الزمني",
+                connectorsEn: "First, Second, Next, Meanwhile, After that, Finally, Then",
+                connectorsAr: "أولاً، ثانياً، التالي، في هذه الأثناء، بعد ذلك، أخيراً، ثم",
+                conjunctionsEn: "",
+                conjunctionsAr: ""
+            },
+            {
+                purposeEn: "List ideas (logical division)",
+                purposeAr: "سرد الأفكار (التقسيم المنطقي)",
+                connectorsEn: "First of all, Furthermore, Also, In addition, Moreover",
+                connectorsAr: "أولاً وقبل كل شيء، علاوة على ذلك، أيضاً، بالإضافة إلى ذلك، فضلاً عن ذلك",
+                conjunctionsEn: "and; A second reason...; The final advantage...",
+                conjunctionsAr: "و (and)؛ سبب ثانٍ...؛ الميزة الأخيرة..."
+            },
+            {
+                purposeEn: "Add a similar idea",
+                purposeAr: "إضافة فكرة مشابهة",
+                connectorsEn: "Similarly, Likewise, Also, In addition",
+                connectorsAr: "بالمثل، وبالمثل أيضاً، أيضاً، بالإضافة إلى ذلك",
+                conjunctionsEn: "and",
+                conjunctionsAr: "و (and)"
+            },
+            {
+                purposeEn: "Add an opposite idea",
+                purposeAr: "إضافة فكرة معاكسة",
+                connectorsEn: "On the other hand, However,",
+                connectorsAr: "من ناحية أخرى، ومع ذلك،",
+                conjunctionsEn: "but",
+                conjunctionsAr: "لكن (but)"
+            },
+            {
+                purposeEn: "Give an example",
+                purposeAr: "إعطاء مثال",
+                connectorsEn: "For example, For instance,",
+                connectorsAr: "على سبيل المثال، كمثال على ذلك،",
+                conjunctionsEn: "such as (+ noun)",
+                conjunctionsAr: "مثل (+ اسم)"
+            },
+            {
+                purposeEn: "Give a reason",
+                purposeAr: "إعطاء سبب",
+                connectorsEn: "",
+                connectorsAr: "",
+                conjunctionsEn: "for; because of (+ noun)",
+                conjunctionsAr: "لأن (for)؛ بسبب (+ اسم)"
+            },
+            {
+                purposeEn: "Give a result",
+                purposeAr: "إعطاء نتيجة",
+                connectorsEn: "Therefore, Thus, Consequently, As a result,",
+                connectorsAr: "لذلك، وهكذا، وبالتالي، ونتيجة لذلك،",
+                conjunctionsEn: "so",
+                conjunctionsAr: "لذا (so)"
+            },
+            {
+                purposeEn: "Add a conclusion",
+                purposeAr: "إضافة خاتمة",
+                connectorsEn: "All in all, In brief, In conclusion, To sum up,",
+                connectorsAr: "إجمالاً، باختصار، في الختام، وخلاصة القول،",
+                conjunctionsEn: "It is clear that...; These examples show that...",
+                conjunctionsAr: "من الواضح أن...؛ تُظهر هذه الأمثلة أن..."
+            }
+        ];
+
+        const slide7Bullets = [
+            { en: "Logical division of ideas divides a topic into points and discusses each point separately.", ar: "التقسيم المنطقي للأفكار يقسم الموضوع إلى نقاط ويناقش كل نقطة بشكل منفصل." },
+            { en: "Begin with a topic sentence that names the topic and the number of points.", ar: "ابدأ بجملة رئيسية (Topic Sentence) تسمي الموضوع وتحدد عدد النقاط." },
+            { en: "Introduce each point with a signal: The first reason..., Another..., In addition...", ar: "قدّم كل نقطة بإشارة انتقال: السبب الأول...، سبب آخر...، بالإضافة إلى ذلك..." },
+            { en: "Support every point with an example or a statistic.", ar: "ادعم كل نقطة بمثال توضيحي أو إحصائية." },
+            { en: "End with a concluding sentence: To sum up... / In brief...", ar: "اختم الفقرة بجملة ختامية: وخلاصة القول... / باختصار..." },
+            { en: "Keep nouns and pronouns consistent and use transition signals so the paragraph flows.", ar: "حافظ على اتساق الأسماء والضمائر واستخدم إشارات الانتقال حتى تتدفق الفقرة بسلاسة." }
+        ];
+
+        // =========================================================
+        // 2. RENDER HELPERS (MIC BUTTON + ARABIC TRANSLATION UNDER EACH)
+        // =========================================================
+        function micBtnHTML(text, small = false) {
+            const safe = text.replace(/\\/g, '\\\\').replace(/"/g, '&quot;').replace(/'/g, "\\'");
+            const cls = small ? "w-8 h-8 rounded-lg" : "w-9 h-9 rounded-xl";
+            return `
+                <button type="button" onclick="speakText('${safe}', this, this.closest('.text-item-card'))"
+                    class="mic-btn ${cls} shrink-0 bg-slideNavy-50 hover:bg-slideNavy-900 text-slideNavy-900 hover:text-white border border-slideNavy-200 flex items-center justify-center transition shadow-sm cursor-pointer"
+                    title="استمع للنطق بالإنجليزية">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 10v2a7 7 0 01-14 0v-2M12 19v4m-4 0h8"></path>
+                    </svg>
+                </button>
+            `;
+        }
+
+        function renderAllSlidesContent() {
+            document.getElementById('slide2-bullets').innerHTML = slide2Bullets.map(item => `
+                <li class="text-item-card bg-slate-50/80 border border-slate-200/80 rounded-xl p-3 transition">
+                    <div class="flex items-start justify-between gap-3">
+                        <div class="flex items-start gap-2.5 flex-1">
+                            <span class="text-slideNavy-900 font-black mt-0.5">•</span>
+                            <span class="en-text text-sm sm:text-base font-semibold text-slate-800 leading-snug">${item.en}</span>
+                        </div>
+                        ${micBtnHTML(item.en, true)}
+                    </div>
+                    <div class="ar-translation mt-1.5 pt-1.5 border-t border-slate-200/60">
+                        <p class="ar-text text-xs sm:text-sm text-slate-600 font-medium">${item.ar}</p>
+                    </div>
+                </li>
+            `).join('');
+
+            document.getElementById('slide2-examples').innerHTML = slide2Examples.map(item => `
+                <div class="text-item-card bg-white border border-slate-200 rounded-xl p-3.5 shadow-sm transition">
+                    <div class="flex items-start justify-between gap-3">
+                        <p class="en-text text-sm sm:text-base font-bold text-slideNavy-900 leading-snug flex-1">${item.en}</p>
+                        ${micBtnHTML(item.en, true)}
+                    </div>
+                    <div class="ar-translation mt-2 pt-1.5 border-t border-slate-100">
+                        <p class="ar-text text-xs sm:text-sm text-slate-600 font-semibold">${item.ar}</p>
+                    </div>
+                </div>
+            `).join('');
+
+            document.getElementById('slide3-steps').innerHTML = slide3Steps.map(step => `
+                <div class="text-item-card bg-white border border-slate-200 rounded-2xl p-4 shadow-sm flex items-start gap-3.5 transition">
+                    <div class="w-9 h-9 rounded-xl bg-slideNavy-900 text-white font-english font-black text-base flex items-center justify-center shrink-0 mt-0.5 shadow">
+                        ${step.num}
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <h4 class="en-text text-base font-extrabold text-slideNavy-900">${step.titleEn}</h4>
+                                <p class="en-text text-sm font-medium text-slate-700 mt-0.5">${step.descEn}</p>
+                            </div>
+                            ${micBtnHTML(`${step.titleEn}. ${step.descEn}`, true)}
+                        </div>
+                        <div class="ar-translation mt-2 pt-2 border-t border-slate-100">
+                            <p class="ar-text text-xs sm:text-sm text-slate-600 font-semibold">
+                                <span class="text-slideNavy-900 font-extrabold">${step.titleAr}:</span> ${step.descAr}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            document.getElementById('slide3-model').innerHTML = slide3Model.map(m => `
+                <div class="text-item-card bg-white border border-slate-200 rounded-xl p-3.5 shadow-sm transition">
+                    <div class="flex items-start justify-between gap-3">
+                        <p class="en-text text-sm text-slate-800 leading-relaxed flex-1">
+                            <strong class="text-slideNavy-900 font-extrabold">${m.tagEn}</strong> ${m.en}
+                        </p>
+                        ${micBtnHTML(`${m.tagEn} ${m.en}`, true)}
+                    </div>
+                    <div class="ar-translation mt-2 pt-1.5 border-t border-slate-100">
+                        <p class="ar-text text-xs sm:text-sm text-slate-600 leading-relaxed">
+                            <strong class="text-sky-700 font-bold">${m.tagAr}</strong> ${m.ar}
+                        </p>
+                    </div>
+                </div>
+            `).join('');
+
+            document.getElementById('slide4-three-cols').innerHTML = slide4ThreeCols.map(col => `
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3 flex flex-col">
+                    <div class="text-item-card bg-slideNavy-900 text-white rounded-xl p-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <h3 class="en-text text-sm sm:text-base font-extrabold">${col.headEn}</h3>
+                            <button type="button" onclick="speakText('${col.headEn}', this, this.closest('.text-item-card'))" class="mic-btn w-8 h-8 rounded-lg shrink-0 bg-white/15 hover:bg-sky-500 text-white border border-white/25 flex items-center justify-center transition cursor-pointer">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 10v2a7 7 0 01-14 0v-2M12 19v4m-4 0h8"></path></svg>
+                            </button>
+                        </div>
+                        <div class="ar-translation mt-1">
+                            <p class="ar-text text-xs font-bold text-sky-200">${col.headAr}</p>
+                        </div>
+                    </div>
+                    <div class="space-y-2.5 flex-1">
+                        ${col.items.map(it => `
+                            <div class="text-item-card bg-white border border-slate-200 rounded-xl p-3 transition">
+                                <div class="flex items-start justify-between gap-2">
+                                    <p class="en-text text-sm font-semibold text-slate-800 leading-snug flex-1">${it.en}</p>
+                                    ${micBtnHTML(it.en, true)}
+                                </div>
+                                <div class="ar-translation mt-1.5 pt-1.5 border-t border-slate-100">
+                                    <p class="ar-text text-xs text-slate-600 font-medium leading-relaxed">${it.ar}</p>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+
+            document.getElementById('slide4-comparison').innerHTML = slide4Comparison.map(c => {
+                const isAwk = c.type === 'awkward';
+                const cardCls = isAwk ? "bg-rose-50/80 border-rose-300" : "bg-emerald-50/80 border-emerald-300";
+                const badgeCls = isAwk ? "bg-rose-600 text-white" : "bg-emerald-600 text-white";
+                return `
+                    <div class="text-item-card ${cardCls} border-2 rounded-2xl p-4 sm:p-5 transition">
+                        <div class="flex items-center justify-between gap-2 mb-2.5">
+                            <span class="en-text text-xs font-black tracking-wider px-3 py-1 rounded-lg ${badgeCls}">${c.badgeEn}</span>
+                            <span class="ar-translation ar-text text-xs font-bold ${isAwk ? 'text-rose-700' : 'text-emerald-700'}">${c.badgeAr}</span>
+                        </div>
+                        <div class="flex items-start justify-between gap-3">
+                            <p class="en-text text-sm sm:text-base font-bold text-slate-900 leading-relaxed flex-1">${c.en}</p>
+                            ${micBtnHTML(c.en, true)}
+                        </div>
+                        <div class="ar-translation mt-2 pt-2 border-t ${isAwk ? 'border-rose-200' : 'border-emerald-200'}">
+                            <p class="ar-text text-xs sm:text-sm font-semibold text-slate-700">${c.ar}</p>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('slide5-intro').innerHTML = slide5Intro.map(item => `
+                <div class="text-item-card bg-slideNavy-50 border-l-4 border-slideNavy-900 rounded-r-xl p-3.5 sm:p-4 transition">
+                    <div class="flex items-center justify-between gap-3">
+                        <p class="en-text text-sm sm:text-base font-bold text-slideNavy-950 flex-1">${item.en}</p>
+                        ${micBtnHTML(item.en, true)}
+                    </div>
+                    <div class="ar-translation mt-1.5 pt-1.5 border-t border-slideNavy-200/70">
+                        <p class="ar-text text-xs sm:text-sm font-semibold text-slate-700">${item.ar}</p>
+                    </div>
+                </div>
+            `).join('');
+
+            document.getElementById('slide5-signals').innerHTML = slide5Signals.map(item => `
+                <div class="text-item-card bg-slate-50 border border-slate-200 rounded-xl p-3 transition">
+                    <div class="flex items-start justify-between gap-2">
+                        <p class="en-text text-sm font-semibold text-slate-800 flex-1">${item.en}</p>
+                        ${micBtnHTML(item.en, true)}
+                    </div>
+                    <div class="ar-translation mt-1.5 pt-1.5 border-t border-slate-200/60">
+                        <p class="ar-text text-xs text-slate-600 font-medium">${item.ar}</p>
+                    </div>
+                </div>
+            `).join('');
+
+            document.getElementById('slide5-compare').innerHTML = slide5Compare.map(item => `
+                <div class="text-item-card bg-white border border-slate-200 rounded-xl p-3.5 shadow-sm transition">
+                    <div class="flex items-start justify-between gap-2">
+                        <p class="en-text text-sm font-semibold text-slate-800 leading-relaxed flex-1">${item.en}</p>
+                        ${micBtnHTML(item.en, true)}
+                    </div>
+                    <div class="ar-translation mt-1.5 pt-1.5 border-t border-slate-100">
+                        <p class="ar-text text-xs text-slate-600 font-medium leading-relaxed">${item.ar}</p>
+                    </div>
+                </div>
+            `).join('');
+
+            document.getElementById('slide6-table-body').innerHTML = slide6TableRows.map((row, idx) => `
+                <tr class="${idx % 2 === 1 ? 'bg-slate-50/80' : 'bg-white'} hover:bg-sky-50/40 transition">
+                    <td class="p-3 align-top border-r border-slate-300">
+                        <div class="text-item-card p-1.5 rounded-lg">
+                            <div class="flex items-start justify-between gap-2">
+                                <span class="en-text font-bold text-slideNavy-900 text-xs sm:text-sm">${row.purposeEn}</span>
+                                ${micBtnHTML(row.purposeEn, true)}
+                            </div>
+                            <div class="ar-translation mt-1 pt-1 border-t border-slate-200/70">
+                                <p class="ar-text text-xs font-bold text-sky-700">${row.purposeAr}</p>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="p-3 align-top border-r border-slate-300">
+                        ${row.connectorsEn ? `
+                            <div class="text-item-card p-1.5 rounded-lg">
+                                <div class="flex items-start justify-between gap-2">
+                                    <span class="en-text font-semibold text-slate-800 text-xs sm:text-sm leading-relaxed">${row.connectorsEn}</span>
+                                    ${micBtnHTML(row.connectorsEn, true)}
+                                </div>
+                                <div class="ar-translation mt-1 pt-1 border-t border-slate-200/70">
+                                    <p class="ar-text text-xs text-slate-600 leading-relaxed">${row.connectorsAr}</p>
+                                </div>
+                            </div>
+                        ` : ''}
+                    </td>
+                    <td class="p-3 align-top">
+                        ${row.conjunctionsEn ? `
+                            <div class="text-item-card p-1.5 rounded-lg">
+                                <div class="flex items-start justify-between gap-2">
+                                    <span class="en-text font-semibold text-slate-800 text-xs sm:text-sm leading-relaxed">${row.conjunctionsEn}</span>
+                                    ${micBtnHTML(row.conjunctionsEn, true)}
+                                </div>
+                                <div class="ar-translation mt-1 pt-1 border-t border-slate-200/70">
+                                    <p class="ar-text text-xs text-slate-600 leading-relaxed">${row.conjunctionsAr}</p>
+                                </div>
+                            </div>
+                        ` : ''}
+                    </td>
+                </tr>
+            `).join('');
+
+            document.getElementById('slide7-bullets').innerHTML = slide7Bullets.map(item => `
+                <li class="text-item-card bg-slate-50 border border-slate-200 rounded-xl p-3.5 transition">
+                    <div class="flex items-start justify-between gap-3">
+                        <div class="flex items-start gap-2.5 flex-1">
+                            <span class="text-slideNavy-900 font-black text-lg leading-none mt-0.5">•</span>
+                            <span class="en-text text-sm sm:text-base font-bold text-slate-800 leading-snug">${item.en}</span>
+                        </div>
+                        ${micBtnHTML(item.en, true)}
+                    </div>
+                    <div class="ar-translation mt-2 pt-1.5 border-t border-slate-200/70">
+                        <p class="ar-text text-xs sm:text-sm text-slate-600 font-semibold">${item.ar}</p>
+                    </div>
+                </li>
+            `).join('');
+        }
+
+        // =========================================================
+        // 3. MULTI-TIER AUDIO ENGINE + AUDIO UNLOCK
+        // =========================================================
+        let currentSpeechRate = 1.0;
+        let activeButton = null;
+        let activeCard = null;
+        let activeTextEl = null;
+        let originalTextHTML = '';
+        let preferredEnglishVoice = null;
+        let playbackSessionId = 0;
+        let isPaused = false;
+        let activeMode = null;
+        let currentAudioEl = null;
+        let karaokeTimer = null;
+        let speechWatchdog = null;
+        let audioUnlocked = false;
+        let sharedAudioCtx = null;
+
+        function unlockAudioEngines() {
+            if (audioUnlocked) return;
+            audioUnlocked = true;
+            try {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (AudioContextClass) {
+                    if (!sharedAudioCtx) sharedAudioCtx = new AudioContextClass();
+                    if (sharedAudioCtx.state === 'suspended') sharedAudioCtx.resume().catch(() => {});
+                    const buffer = sharedAudioCtx.createBuffer(1, 1, 22050);
+                    const source = sharedAudioCtx.createBufferSource();
+                    source.buffer = buffer;
+                    source.connect(sharedAudioCtx.destination);
+                    source.start(0);
+                }
+            } catch (e) {}
+            try {
+                if ('speechSynthesis' in window) {
+                    loadVoices();
+                    const silent = new SpeechSynthesisUtterance('');
+                    silent.volume = 0;
+                    window.speechSynthesis.speak(silent);
+                }
+            } catch (e) {}
+        }
+
+        ['pointerdown', 'touchstart', 'click', 'keydown'].forEach(evt => {
+            document.addEventListener(evt, unlockAudioEngines, { once: true, passive: true });
+        });
+
+        function loadVoices() {
+            if (!('speechSynthesis' in window)) return;
+            try {
+                const voices = window.speechSynthesis.getVoices();
+                if (voices && voices.length > 0) {
+                    preferredEnglishVoice =
+                        voices.find(v => v.lang === 'en-US' && (v.name.includes('Google') || v.name.includes('Natural') || v.name.includes('Samantha'))) ||
+                        voices.find(v => v.lang.startsWith('en-US')) ||
+                        voices.find(v => v.lang.startsWith('en'));
+                }
+            } catch (e) {}
+        }
+
+        if ('speechSynthesis' in window) {
+            loadVoices();
+            window.speechSynthesis.onvoiceschanged = loadVoices;
+        }
+
+        function setSpeechRate(rate) {
+            currentSpeechRate = rate;
+            document.querySelectorAll('.rate-btn').forEach(btn => {
+                if (parseFloat(btn.dataset.rate) === rate) {
+                    btn.classList.add('bg-sky-500', 'text-white', 'shadow');
+                    btn.classList.remove('text-slate-300');
+                } else {
+                    btn.classList.remove('bg-sky-500', 'text-white', 'shadow');
+                    btn.classList.add('text-slate-300');
+                }
+            });
+            if (currentAudioEl) currentAudioEl.playbackRate = rate;
+            showToast(`سرعة النطق: ${rate}x`);
+        }
+
+        function chunkTextForTTS(text) {
+            const maxLen = 175;
+            const clean = text.replace(/\s+/g, ' ').trim();
+            if (clean.length <= maxLen) return [clean];
+            const chunks = [];
+            const sentences = clean.split(/(?<=[.!?؛،,;:])\s+/);
+            let current = '';
+            for (const part of sentences) {
+                if ((current + ' ' + part).trim().length <= maxLen) {
+                    current = (current + ' ' + part).trim();
+                } else {
+                    if (current) chunks.push(current);
+                    current = part.length <= maxLen ? part : part.slice(0, maxLen);
+                }
+            }
+            if (current) chunks.push(current);
+            return chunks;
+        }
+
+        function updateFloatingPlayer(visible, text = '', badge = 'جاري القراءة الصوتية', showSandboxHint = false) {
+            const player = document.getElementById('floating-player');
+            const textEl = document.getElementById('player-current-text');
+            const badgeEl = document.getElementById('player-engine-badge');
+            const pauseIcon = document.getElementById('pause-icon');
+            const hintEl = document.getElementById('player-sandbox-hint');
+            if (!player) return;
+
+            if (visible) {
+                player.classList.remove('hidden');
+                textEl.textContent = text;
+                badgeEl.textContent = badge;
+                pauseIcon.textContent = isPaused ? '▶ استئناف' : '⏸ إيقاف';
+                if (hintEl) hintEl.classList.toggle('hidden', !showSandboxHint);
+            } else {
+                player.classList.add('hidden');
+                if (hintEl) hintEl.classList.add('hidden');
+            }
+        }
+
+        function stopAllAudio() {
+            playbackSessionId++;
+            isPaused = false;
+            activeMode = null;
+            clearTimeout(speechWatchdog);
+            clearInterval(karaokeTimer);
+
+            if ('speechSynthesis' in window) {
+                try { window.speechSynthesis.cancel(); } catch (e) {}
+            }
+            if (currentAudioEl) {
+                try { currentAudioEl.pause(); currentAudioEl.src = ''; } catch (e) {}
+                currentAudioEl = null;
+            }
+            if (activeButton) {
+                activeButton.classList.remove('is-speaking');
+                activeButton = null;
+            }
+            if (activeCard) {
+                activeCard.classList.remove('active-card-highlight');
+                activeCard = null;
+            }
+            if (activeTextEl && originalTextHTML) {
+                activeTextEl.innerHTML = originalTextHTML;
+                activeTextEl = null;
+                originalTextHTML = '';
+            }
+            updateFloatingPlayer(false);
+        }
+
+        function togglePauseResume() {
+            if (!activeMode) return;
+            const pauseIcon = document.getElementById('pause-icon');
+            if (activeMode === 'native' && 'speechSynthesis' in window) {
+                if (isPaused) { window.speechSynthesis.resume(); isPaused = false; }
+                else { window.speechSynthesis.pause(); isPaused = true; }
+            } else if (activeMode === 'cloud' && currentAudioEl) {
+                if (isPaused) { currentAudioEl.play(); isPaused = false; }
+                else { currentAudioEl.pause(); isPaused = true; }
+            } else if (activeMode === 'karaoke') {
+                isPaused = !isPaused;
+            }
+            pauseIcon.textContent = isPaused ? '▶ استئناف' : '⏸ إيقاف';
+        }
+
+        function speakText(text, btnElement, cardElement = null) {
+            unlockAudioEngines();
+            if (activeButton === btnElement && activeMode !== null) {
+                stopAllAudio();
+                return;
+            }
+            stopAllAudio();
+            const sessionId = ++playbackSessionId;
+            const cleanText = text.replace(/\(\+ noun\)/g, 'plus noun').replace(/\s+/g, ' ').trim();
+            if (!cleanText) return;
+
+            activeButton = btnElement;
+            if (btnElement) btnElement.classList.add('is-speaking');
+
+            if (cardElement) {
+                activeCard = cardElement;
+                cardElement.classList.add('active-card-highlight');
+                const foundTextEl = cardElement.querySelector('.en-text');
+                if (foundTextEl) {
+                    activeTextEl = foundTextEl;
+                    originalTextHTML = foundTextEl.innerHTML;
+                }
+            }
+
+            updateFloatingPlayer(true, cleanText, '🔊 جاري تشغيل الصوت...', false);
+
+            let canTryNative = false;
+            try {
+                if ('speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined') {
+                    loadVoices();
+                    canTryNative = true;
+                }
+            } catch (e) {}
+
+            if (canTryNative) {
+                playViaNativeSpeech(cleanText, sessionId);
+            } else {
+                playViaCloudAudio(cleanText, sessionId);
+            }
+        }
+
+        function playViaNativeSpeech(cleanText, sessionId) {
+            activeMode = 'native';
+            const chunks = chunkTextForTTS(cleanText);
+            let idx = 0;
+
+            function nextChunk() {
+                if (sessionId !== playbackSessionId) return;
+                if (idx >= chunks.length) { stopAllAudio(); return; }
+
+                let started = false;
+                try {
+                    if (idx === 0) window.speechSynthesis.cancel();
+                    const utter = new SpeechSynthesisUtterance(chunks[idx]);
+                    utter.lang = 'en-US';
+                    utter.rate = currentSpeechRate;
+                    if (preferredEnglishVoice) utter.voice = preferredEnglishVoice;
+
+                    speechWatchdog = setTimeout(() => {
+                        if (!started && sessionId === playbackSessionId) {
+                            try { window.speechSynthesis.cancel(); } catch (e) {}
+                            playViaCloudAudio(cleanText, sessionId);
+                        }
+                    }, 800);
+
+                    utter.onstart = () => {
+                        started = true;
+                        clearTimeout(speechWatchdog);
+                        if (sessionId === playbackSessionId) {
+                            updateFloatingPlayer(true, cleanText, '🔊 قراءة صوتية (en-US)', false);
+                        }
+                    };
+                    utter.onend = () => {
+                        clearTimeout(speechWatchdog);
+                        if (sessionId === playbackSessionId) { idx++; nextChunk(); }
+                    };
+                    utter.onerror = () => {
+                        clearTimeout(speechWatchdog);
+                        if (sessionId === playbackSessionId && !started) playViaCloudAudio(cleanText, sessionId);
+                        else if (sessionId === playbackSessionId) stopAllAudio();
+                    };
+                    window.speechSynthesis.speak(utter);
+                } catch (err) {
+                    clearTimeout(speechWatchdog);
+                    playViaCloudAudio(cleanText, sessionId);
+                }
+            }
+            nextChunk();
+        }
+
+        function playViaCloudAudio(cleanText, sessionId) {
+            if (sessionId !== playbackSessionId) return;
+            activeMode = 'cloud';
+            updateFloatingPlayer(true, cleanText, '🎧 نطق سحابي مباشر (US English)', false);
+
+            const chunks = chunkTextForTTS(cleanText);
+            let idx = 0;
+
+            function nextCloud() {
+                if (sessionId !== playbackSessionId) return;
+                if (idx >= chunks.length) { stopAllAudio(); return; }
+
+                const encoded = encodeURIComponent(chunks[idx]);
+                const tier2Url = `https://api.streamelements.com/kappa/v2/speech?voice=Brian&text=${encoded}`;
+                const tier3Url = `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en&q=${encoded}`;
+
+                const audio = new Audio();
+                audio.crossOrigin = "anonymous";
+                audio.playbackRate = currentSpeechRate;
+                currentAudioEl = audio;
+                let triedFallback = false;
+
+                audio.onended = () => {
+                    if (sessionId === playbackSessionId) { idx++; nextCloud(); }
+                };
+                audio.onerror = () => {
+                    if (sessionId !== playbackSessionId) return;
+                    if (!triedFallback) {
+                        triedFallback = true;
+                        audio.src = tier3Url;
+                        audio.playbackRate = currentSpeechRate;
+                        audio.play().catch(() => playViaVisualKaraoke(cleanText, sessionId));
+                    } else {
+                        playViaVisualKaraoke(cleanText, sessionId);
+                    }
+                };
+                audio.src = tier2Url;
+                const p = audio.play();
+                if (p !== undefined) {
+                    p.catch(() => {
+                        if (!triedFallback && sessionId === playbackSessionId) {
+                            triedFallback = true;
+                            audio.src = tier3Url;
+                            audio.playbackRate = currentSpeechRate;
+                            audio.play().catch(() => playViaVisualKaraoke(cleanText, sessionId));
+                        } else if (sessionId === playbackSessionId) {
+                            playViaVisualKaraoke(cleanText, sessionId);
+                        }
+                    });
+                }
+            }
+            nextCloud();
+        }
+
+        function playViaVisualKaraoke(cleanText, sessionId) {
+            if (sessionId !== playbackSessionId) return;
+            activeMode = 'karaoke';
+            updateFloatingPlayer(true, cleanText, '🔇 المعاينة تكتم الصوت', true);
+
+            if (!activeTextEl) {
+                setTimeout(() => { if (sessionId === playbackSessionId) stopAllAudio(); }, 4500);
+                return;
+            }
+            const words = originalTextHTML.trim().split(/\s+/);
+            activeTextEl.innerHTML = words.map((w, i) => `<span class="karaoke-word" data-w="${i}">${w}</span>`).join(' ');
+            let cur = 0;
+            karaokeTimer = setInterval(() => {
+                if (sessionId !== playbackSessionId) { clearInterval(karaokeTimer); return; }
+                if (isPaused) return;
+                const spans = activeTextEl.querySelectorAll('.karaoke-word');
+                spans.forEach(s => s.classList.remove('active-word'));
+                if (cur < spans.length) { spans[cur].classList.add('active-word'); cur++; }
+                else { clearInterval(karaokeTimer); stopAllAudio(); }
+            }, Math.round(340 / currentSpeechRate));
+        }
+
+        function readSlideById(slideId, btn) {
+            const sec = document.getElementById(slideId);
+            if (!sec) return;
+            const enNodes = sec.querySelectorAll('.en-text');
+            const texts = [];
+            enNodes.forEach(el => {
+                const t = el.textContent.trim();
+                if (t && !t.startsWith('Slide ') && !t.startsWith('Chapter 5 |') && !/^\d+\s*\/\s*\d+$/.test(t)) {
+                    texts.push(t);
+                }
+            });
+            speakText(texts.join('. '), btn);
+        }
+
+        // =========================================================
+        // 4. FILTERING, TRANSLATIONS, CREDITS & HTML DOWNLOAD
+        // =========================================================
+        function filterSlides(targetId) {
+            document.querySelectorAll('.filter-pill').forEach(btn => {
+                if (btn.dataset.filter === targetId) {
+                    btn.classList.add('bg-sky-500', 'text-white', 'shadow', 'font-bold');
+                    btn.classList.remove('bg-slideNavy-900', 'text-slate-200', 'font-semibold');
+                } else {
+                    btn.classList.remove('bg-sky-500', 'text-white', 'shadow', 'font-bold');
+                    btn.classList.add('bg-slideNavy-900', 'text-slate-200', 'font-semibold');
+                }
+            });
+            document.querySelectorAll('.slide-section').forEach(sec => {
+                sec.classList.toggle('hidden', targetId !== 'all' && sec.id !== targetId);
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        let translationsVisible = true;
+        function toggleAllTranslations() {
+            translationsVisible = !translationsVisible;
+            document.querySelectorAll('.ar-translation').forEach(el => {
+                el.classList.toggle('hidden', !translationsVisible);
+            });
+            const label = document.getElementById('toggle-ar-label');
+            const btn = document.getElementById('toggle-ar-btn');
+            if (translationsVisible) {
+                label.textContent = "إخفاء الترجمة";
+                btn.classList.replace('bg-slate-600', 'bg-emerald-600');
+                showToast("تم إظهار الترجمة العربية");
+            } else {
+                label.textContent = "إظهار الترجمة";
+                btn.classList.replace('bg-emerald-600', 'bg-slate-600');
+                showToast("تم إخفاء الترجمة لاختبار نفسك");
+            }
+        }
+
+        const DEFAULT_RIGHTS = 'إعداد الطالب حسين علي الموسوي • قناتي التلكرام: جامعة المستقبل / كلية التربية الأنكليزي';
+        const DEFAULT_FOOTER_RIGHTS = 'إعداد الطالب حسين علي الموسوي © 2026';
+        const DEFAULT_TELEGRAM = 'https://t.me/QWE_20011';
+
+        function copyTelegramLink() {
+            const linkEl = document.getElementById('footer-telegram-link') || document.getElementById('telegram-channel-link');
+            const url = linkEl ? linkEl.href : DEFAULT_TELEGRAM;
+            try {
+                const temp = document.createElement('input');
+                temp.value = url;
+                document.body.appendChild(temp);
+                temp.select();
+                temp.setSelectionRange(0, 99999);
+                document.execCommand('copy');
+                document.body.removeChild(temp);
+                showToast('تم نسخ رابط قناة التلكرام بنجاح!');
+            } catch (e) {
+                showToast(url);
+            }
+        }
+
+        function downloadStandaloneHTML() {
+            stopAllAudio();
+            const currentRights = document.getElementById('copyright-display')?.textContent.trim() || DEFAULT_RIGHTS;
+            const footerLink = document.getElementById('footer-telegram-link');
+            const currentTg = (footerLink ? footerLink.href : DEFAULT_TELEGRAM).trim();
+            const cloneDoc = document.documentElement.cloneNode(true);
+
+            ['#toast-box', '#floating-player'].forEach(sel => {
+                const el = cloneDoc.querySelector(sel);
+                if (el) { el.classList.add('hidden'); el.classList.remove('flex'); }
+            });
+
+            const hRights = cloneDoc.querySelector('#copyright-display');
+            if (hRights) hRights.textContent = currentRights;
+            const fRights = cloneDoc.querySelector('#footer-copyright-text');
+            if (fRights) fRights.textContent = currentRights.includes('©') ? currentRights : `${currentRights} © 2026`;
+            const cTopLink = cloneDoc.querySelector('#telegram-channel-link');
+            if (cTopLink) {
+                cTopLink.href = currentTg;
+                cTopLink.innerHTML = `<span>رابط القناة المباشر</span><span dir="ltr" class="font-english text-[11px]">(${currentTg})</span>`;
+            }
+            const cFooterLink = cloneDoc.querySelector('#footer-telegram-link');
+            if (cFooterLink) {
+                cFooterLink.href = currentTg;
+                cFooterLink.textContent = currentTg;
+            }
+
+            const htmlContent = '<!DOCTYPE html>\n' + cloneDoc.outerHTML;
+            const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Chapter-5-Logical-Division-Slides.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            showToast('تم تنزيل الملف! افتحه في Chrome/Safari وسيعمل الصوت فوراً 🔊');
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            document.getElementById('toast-msg').textContent = msg;
+            box.classList.remove('hidden');
+            box.classList.add('flex');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                box.classList.add('hidden');
+                box.classList.remove('flex');
+            }, 2500);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderAllSlidesContent();
+        });
+    </script>
+</body>
+</html>
